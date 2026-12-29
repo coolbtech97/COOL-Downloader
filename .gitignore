@@ -1,0 +1,10 @@
+*
+!/.gitignore
+!/README.md
+!/COOL Downloader.pyw
+!/maintenance.py
+!/publish.py
+!/test_updates.py
+!/stable.json
+!/RELEASE.md
+!/.gitattributes
