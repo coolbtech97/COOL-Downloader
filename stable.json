@@ -1,4 +1,4 @@
 {
-  "payload": "{\"commit\":\"362eb9f762b3c27e763c7c6528f348d37bc7715e\",\"files\":{\"COOL Downloader.pyw\":\"62759755c31c373db0f9c77897c92863755c5e951a67aff35c0e4229953b1d05\",\"maintenance.py\":\"4d9b76adcd0b4b35da124161c3fcbf3da93cc8e82a3561ebddd9c5e5b253977e\"},\"product\":\"COOL Downloader\",\"version\":\"1.1.0\"}",
-  "signature": "xaygPtKVx5pClCotHkdujl2XzcfjZE8mjb9j7aBEqiix23MQ0QuV8KfKB/0n+aqklaU19NJEbpqcNzwAEv6cAQ=="
+  "payload": "{\"commit\":\"93f6044d08ad9082dd09d8c98f8f37a7eeb86c2d\",\"files\":{\"COOL Downloader.pyw\":\"96325c4ea1d563f7c09f34b8241d6ea55478411d88a07c480011058c4b8a2a1f\",\"maintenance.py\":\"e54652434d75df0f0aaeb47b5e3f103b7d99e11f845b1378dc1d4845324084ac\"},\"product\":\"COOL Downloader\",\"version\":\"1.2.0\"}",
+  "signature": "ycEnP4QVGcZ2qa7L5skNtdgsXXDDvlfELEmwospLBfFb4S9WpzmZYVYjbeoeVrwzQKppAMZz27vCGHZjD9i5Cw=="
 }
