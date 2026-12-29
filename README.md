@@ -2,6 +2,12 @@
 
 A Windows desktop application for saving authorized YouTube videos and playlists. It uses a private Python runtime, PySide6, yt-dlp, EJS, FFmpeg and Node.js. The queue supports concurrent transfers, pause, resume and retries.
 
+## Version 1.2.0
+
+Open **About** beside **Check updates** to view the installed app version, developer name and support number. **Copy number** copies the international number. **View on GitHub** opens this project.
+
+On version 1.1, choose **Check updates**, then **Download and stage**. Confirm installation when ready. After the app restarts, check **About** for version 1.2.0.
+
 ## Updates and repair
 
 Version 1.1 adds **Check updates** near the logo. The app checks at startup when due, hourly for the next daily check, and after failed lookups or downloads with a 30-minute cooldown. Download and installation are separate confirmations. Active transfers finish before installation. New jobs remain queued.

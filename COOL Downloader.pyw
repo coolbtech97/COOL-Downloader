@@ -464,6 +464,57 @@ class PlaylistDelegate(QStyledItemDelegate):
         painter.drawLine(r.bottomLeft(),r.bottomRight())
         painter.restore()
 
+class AboutDialog(QDialog):
+    PHONE='+918271271774'
+
+    def __init__(self,parent):
+        super().__init__(parent)
+        self.setWindowTitle('About COOL Downloader')
+        self.setWindowFlag(Qt.WindowContextHelpButtonHint,False)
+        self.setMinimumWidth(420)
+        content=box(False,16,22)
+        self.setLayout(content)
+        heading=box(True,14)
+        logo=label('')
+        logo.setPixmap(parent.windowIcon().pixmap(QSize(54,54),self.devicePixelRatioF()))
+        heading.addWidget(logo)
+        identity=box(False,2)
+        identity.addWidget(label('COOL Downloader','font-size:21px;font-weight:700;color:#254CD8'))
+        identity.addWidget(label('Version '+maint.VERSION+'   ·   Windows x64',muted))
+        heading.addLayout(identity,1)
+        content.addLayout(heading)
+        card=QFrame()
+        card.setObjectName('card')
+        details=box(False,6,18)
+        card.setLayout(details)
+        details.addWidget(label('Designed and developed by',muted))
+        details.addWidget(label('Anand Kumar',strong))
+        details.addSpacing(7)
+        details.addWidget(label('Contact',muted))
+        phone=box()
+        number=label(self.PHONE,'font-size:17px;font-weight:600')
+        number.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        phone.addWidget(number,1)
+        self.copy=button('Copy number',self.copy_number,None,'soft')
+        phone.addWidget(self.copy)
+        details.addLayout(phone)
+        content.addWidget(card)
+        actions=box()
+        actions.addWidget(button('View on GitHub',lambda:QDesktopServices.openUrl(QUrl('https://github.com/'+maint.REPO)),None,'plain'))
+        actions.addStretch()
+        close=button('Close',self.accept,None,'primary')
+        close.setDefault(True)
+        actions.addWidget(close)
+        content.addLayout(actions)
+
+    def copy_number(self):
+        QApplication.clipboard().setText(self.PHONE)
+        self.copy.setText('Copied')
+        QTimer.singleShot(1600,self.copy,self.reset_copy)
+
+    def reset_copy(self):
+        self.copy.setText('Copy number')
+
 class Window(QWidget):
     def __init__(self,testing=False):
         super().__init__()
@@ -500,10 +551,13 @@ class Window(QWidget):
         top.addLayout(brand)
         self.updates=button('Check updates',self.update_check,'retry','plain','Check for updates or repair installed files')
         top.addWidget(self.updates)
+        top.addWidget(button('About',lambda:AboutDialog(self).exec(),None,'plain','Version and developer contact'))
         top.addStretch()
         self.account=button('Checking…',self.sign_in,'user','plain')
         top.addWidget(self.account)
-        top.addWidget(button('Open folder',lambda:open_dir(self.directory),'folder'))
+        self.folder_button=button('Open folder',lambda:open_dir(self.directory),'folder','','Open folder')
+        self.folder_button.setAccessibleName('Open folder')
+        top.addWidget(self.folder_button)
         top.addWidget(button('',self.settings,'settings','','Settings'))
         body=box(False,14);body.setContentsMargins(26,20,26,18);layout.addLayout(body,1)
         card=QFrame();card.setObjectName('card');body.addWidget(card)
@@ -566,6 +620,11 @@ class Window(QWidget):
             self.timer.start(200);self.verify()
             QTimer.singleShot(4500,lambda:self.update_check('daily'))
             self.daily=QTimer(self);self.daily.timeout.connect(lambda:self.update_check('daily'));self.daily.start(3600000)
+    def resizeEvent(self,event):
+        super().resizeEvent(event)
+        if hasattr(self,'folder_button'):
+            self.folder_button.setText('' if event.size().width()<895 else 'Open folder')
+
     def update_check(self,mode='manual'):
         if self.updating:
             if mode=='manual':self.message.setText('An update check is already running.')
@@ -603,7 +662,7 @@ class Window(QWidget):
         box.setText('Updates or repairs available' if available else 'Check incomplete' if plan['issues'] else 'Repair needed' if plan['faults'] else 'Verified and up to date')
         notes=plan['lines']+plan['issues']
         if plan['faults']:
-            notes+=['Missing or changed: '+', '.join(plan['faults']),'Run the full installer to restore bundled tools, then apply the 1.1 upgrade again. Your media stays in place.']
+            notes+=['Missing or changed: '+', '.join(plan['faults']),'Run the latest full installer to restore bundled tools. Your media stays in place.']
         notes+=['', 'Bundled components · newer upstream versions require compatibility testing']+plan['catalog']
         box.setInformativeText(chr(10).join(notes))
         download=box.addButton('Download and stage' if plan['app'] or plan['wheels'] else 'Stage repairs',QMessageBox.AcceptRole) if available else None

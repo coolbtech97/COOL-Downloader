@@ -7,7 +7,7 @@ from urllib.request import Request,urlopen
 from importlib.metadata import PathDistribution
 from Cryptodome.Signature import eddsa
 
-VERSION='1.1.0'
+VERSION='1.2.0'
 PUBLIC='59120aab5fa6831c56bc37875fc3e4ea162fce073a759bfd6d6bd1ad9912b1e4'
 REPO='coolbtech97/COOL-Downloader'
 BASE='https://raw.githubusercontent.com/'+REPO+'/'
